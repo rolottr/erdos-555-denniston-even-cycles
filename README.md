@@ -1,18 +1,31 @@
 # Erdős Problem #555: Weighted Affine-Plane Lower Bounds via Denniston Maximal Arcs and Complement Hyperovals
 
-**Partial result on [Erdős Problem #555](https://www.erdosproblems.com/555):** we establish a sharp weighted affine-plane framework for multicolour even-cycle Ramsey numbers $R_k(C_{2m})$ and prove two explicit infinite families of lower bounds that strictly beat both the general bound $2(k-1)(m-1)+3$ and the uniform affine-plane bound $q^2\lfloor(2m-2)/q\rfloor + q + 2$ across unboundedly large additive margins (up to $\frac{k-1}{2} - 1$ above the general bound and up to $q r - q + r$ above the uniform affine-plane bound). The general asymptotic order of $R_k(C_{2m})$ remains open.
+**Partial result on [Erdős Problem #555](https://www.erdosproblems.com/555):** we establish a sharp weighted affine-plane framework for multicolour even-cycle Ramsey numbers $R_k(C_{2m})$ and prove two explicit infinite families of lower bounds that improve **in the additive term** over both the linear Sun–Yang–Xu–Li (2006) bound $2(k-1)(m-1)+2$ and earlier Erdős Problem a Day reader bounds ($2(k-1)(m-1)+3$ and the uniform affine-plane bound $q^2\lfloor(2m-2)/q\rfloor + q + 2$), by up to $\frac{k-1}{2} - 1$ above the linear bound and up to $q r - q + r$ above the uniform affine-plane bound. **Important literature caveat:** because these affine-plane bounds are linear in $k$ for fixed $m$, they are asymptotically dominated in the small-cycle, many-colour regime (especially $C_4$, $C_6$, and $C_{10}$) by classical incidence-geometry and algebraic constructions (generalized quadrangles/hexagons, Wenger and Lazebnik–Ustimenko–Woldar graphs, and Li–Lih 2009); see the detailed comparison below. The general asymptotic order of $R_k(C_{2m})$ remains open.
 
-## Prior Frontier and Attribution
+## Prior Frontier, Incidence-Geometry Comparison, and Attribution
 
 Let $R_k(C_{2m})$ be the least integer $N$ such that every $k$-colouring of the edges of $K_N$ contains a monochromatic cycle $C_{2m}$.
 
-- **Classical baseline (Sun–Yang–Xu–Li 2006; Radziszowski DS1.18, §6.3.2):** $R_k(C_{2m}) \ge 2(k-1)(m-1) + 2$.
+- **Classical linear baseline (Sun–Yang–Xu–Li 2006, *Graphs Combin.* 22, 283–288; Radziszowski DS1.18, §6.3.2(e)):** $R_k(C_{2m}) \ge 2(k-1)(m-1) + 2$.
+- **Quadratic prime-power bound and exact small values (Sun–Yang–Xu–Jiang–Li–Song 2007, *Ars Combin.* 84, 333–343; Sun–Yang–Wang; Radziszowski DS1.18, §6.3.2(a),(f)):**
+  - $R_k(C_{2m}) \ge k^2 + 2m - k$ for prime power $k$ with $2m \ge k + 1$;
+  - Exact value **$R_5(C_6) = 26$** (already exceeding the uniform affine-plane baseline $R_5(C_6) \ge 22$ below), and $18 \le R_4(C_6) \le 20$.
+- **Incidence-geometry and algebraic lower bounds for small cycles ($C_4, C_6, C_{10}$) with many colours:**
+  - **Benson (1966)** (*Canad. J. Math.* 18, 1091–1094) constructed $(q+1)$-regular incidence graphs of generalized quadrangles $Q(4,q)$ (girth $8$, $C_6$-free, $2(q^3+q^2+q+1)$ vertices) and generalized hexagons $H(q)$ (girth $12$, $C_{10}$-free, $2(q^5+q^4+q^3+q^2+q+1)$ vertices). **Wenger (1991)** (*J. Combin. Theory Ser. B* 52, 113–116) and **Lazebnik–Ustimenko–Woldar (1995)** (*Bull. AMS* 32, 73–79) gave explicit algebraic $C_6$-free and $C_{10}$-free bipartite families ($W_3(q), W_5(q), D(k,q)$) on $2q^3$ and $2q^5$ vertices.
+  - Using finite-geometry and algebraic edge-colourings, **Chung–Graham (1975)** (*J. Combin. Theory Ser. B* 18, 164–169), **Lazebnik–Woldar (2000, 2001)** (*J. Combin. Theory Ser. B* 79, 172–176; *J. Graph Theory* 38, 65–86), **Lazebnik–Mubayi (2002)** (*Adv. Appl. Math.* 28, 544–559), and **Li–Lih (2009)** (*European J. Combin.* 30, 114–118; Radziszowski DS1.18, §6.3.2(b),(g)) established superlinear growth in $k$:
+    - $R_k(C_4) \ge k^2 + 2$ for prime powers $k$ (and $k^2 - k + 2$ for prime powers $k-1$, vs. upper bound $R_k(C_4) \le k^2 + k + 1$ of Chung–Graham, formalised in Lean 4 by `tunaovul`, Palomar `PALOMAR-2026-12-19-000142`),
+    - $R_k(C_6) = \Theta(k^{3/2})$ (Li–Lih 2009),
+    - $R_k(C_{10}) = \Theta(k^{5/4})$ (Li–Lih 2009).
+  - **What this implies for our bounds:** The weighted affine-plane bounds of Theorems 1–3 give $R_k(C_{2m}) \ge 2(k-1)(m-1) + r + 2$, which is **linear in $k$** ($4k + O(1)$ for $C_6$, $8k + O(1)$ for $C_{10}$). Consequently:
+    1. For fixed $C_6$ or $C_{10}$ with large $k$, the incidence-geometry bounds $\Theta(k^{3/2})$ and $\Theta(k^{5/4})$ strictly dominate our linear bounds.
+    2. Even for the concrete small-cycle, many-colour instances in our table ($R_9(C_6) \ge 38$, $R_{17}(C_6) \ge 70$, $R_{17}(C_{10}) \ge 138$), we do **not** claim them as unconditional improvements on the Ramsey literature without a direct comparison against explicit finite-geometry / algebraic colourings (generalized quadrangles/hexagons, Wenger/LUW decompositions, and Li–Lih's finite-$q$ constructions; note for scale that $17^{3/2} \approx 70.1$ is already at the level of $70$, and at $k = 5$ the exact value $R_5(C_6) = 26$ already beats the affine-plane baseline $22$).
+    3. The proven gain of Theorems 1–3 is specifically **in the additive term** over the linear bound $2(k-1)(m-1)+2$ and earlier EPAD affine-plane reader bounds (`2ymuu8`, `eccehc`), and is most relevant in the **large-cycle regime** ($2m \ge k + 1$, where $R_k(C_{2m}) = \Theta_k(m)$ is linear in $m$, upper-bounded by $2(k - 1/2)m + o(m)$ per DS1.18 §6.3.2(j); e.g., $R_9(C_{14}) \ge 102$, $R_9(C_{16}) \ge 116$, and $R_{17}(C_{26}) \ge 394$ also exceed the `[SunYJLS]` formula $k^2 + 2m - k = 86, 88, 298$ respectively).
 - **Recent verified partial results on Erdős Problem a Day (Dec 22, 2026):**
   - **Ivaj** ([`2ymuu8`](https://erdosproblemaday.com/submission/2ymuu8), Lean 4) and **jartox11** ([`eccehc`](https://erdosproblemaday.com/submission/eccehc)) proved:
     1. $R_k(C_{2m}) \ge 2(k-1)(m-1) + 3$ for all $k \ge 3, m \ge 2$, and
     2. $R_{q+1}(C_{2m}) \ge q^2 \lfloor (2m-2)/q \rfloor + q + 2$ for prime powers $q \le 2m - 2$ (equivalently $2(k-1)(m-1) + k + 1$ when $q \mid (2m-2)$).
   - In the write-up of `eccehc`, jartox11 also noted the $r = 2$ hyperoval variant giving $2(k-1)(m-1) + 4$ when $q = 2^h \ge 4$, $2m - 2 \equiv 2 \pmod q$, and $2m - 2 > q$.
-- **Other related context:** Chung–Graham proved $R_k(C_4) \le k^2 + k + 1$ (formalised in Lean 4 by `tunaovul`, Palomar `PALOMAR-2026-12-19-000142`), and OEIS [A389313](https://oeis.org/A389313) tracks related 2-colour cycle values.
+- **Other related context:** OEIS [A389313](https://oeis.org/A389313) tracks related 2-colour cycle values.
 
 ## Main Results
 
@@ -100,19 +113,21 @@ Thus $|L \cap S| = q - |L \cap T| \le q - 2$ for every line $L$. Applying Theore
 
 ## Verified Concrete Instances
 
-| Case | $k = q+1$ | Cycle $C_{2m}$ | Family | $N$ | New Lower Bound | General $2(k-1)(m-1)+3$ | Ivaj Uniform Affine | Gain |
-|---|---:|---:|---|---:|---:|---:|---:|---:|
-| Baseline ($r=0$) | 5 | $C_6$ | Empty ($r=0$) | 21 | $R_5(C_6) \ge 22$ | 19 | 22 | baseline |
-| Baseline ($r=2$) | 5 | $C_8$ | Denniston $r=2$ | 27 | $R_5(C_8) \ge 28$ | 27 | 22 | +1 (jartox11 remark) |
-| **New Denniston** | **9** | **$C_6$** | Denniston $r=4, s=0$ | **<!-- const:new_R9_C6_r4_N -->37<!-- /const -->** | **$R_9(C_6) \ge$ <!-- const:new_R9_C6_r4_lb -->38<!-- /const -->** | 35 | N/A ($q > 4$) | **+3** |
-| **New Complement** | **9** | **$C_8$** | Comp $r=6, s=0$ | **<!-- const:new_R9_C8_r6_N -->51<!-- /const -->** | **$R_9(C_8) \ge$ <!-- const:new_R9_C8_r6_lb -->52<!-- /const -->** | 51 | N/A ($q > 6$) | **+1** |
-| **New Denniston** | **9** | **$C_{14}$** | Denniston $r=4, s=1$ | **<!-- const:new_R9_C14_r4_N -->101<!-- /const -->** | **$R_9(C_{14}) \ge$ <!-- const:new_R9_C14_r4_lb -->102<!-- /const -->** | 99 | 74 | **+3 / +28** |
-| **New Complement** | **9** | **$C_{16}$** | Comp $r=6, s=1$ | **<!-- const:new_R9_C16_r6_N -->115<!-- /const -->** | **$R_9(C_{16}) \ge$ <!-- const:new_R9_C16_r6_lb -->116<!-- /const -->** | 115 | 74 | **+1 / +42** |
-| **New Denniston** | **17** | **$C_6$** | Denniston $r=4, s=0$ | **<!-- const:new_R17_C6_r4_N -->69<!-- /const -->** | **$R_{17}(C_6) \ge$ <!-- const:new_R17_C6_r4_lb -->70<!-- /const -->** | 67 | N/A ($q > 4$) | **+3** |
-| **New Denniston** | **17** | **$C_{10}$** | Denniston $r=8, s=0$ | **<!-- const:new_R17_C10_r8_N -->137<!-- /const -->** | **$R_{17}(C_{10}) \ge$ <!-- const:new_R17_C10_r8_lb -->138<!-- /const -->** | 131 | N/A ($q > 8$) | **+7** |
-| **New Complement** | **17** | **$C_{16}$** | Comp $r=14, s=0$ | **<!-- const:new_R17_C16_r14_N -->227<!-- /const -->** | **$R_{17}(C_{16}) \ge$ <!-- const:new_R17_C16_r14_lb -->228<!-- /const -->** | 227 | N/A ($q > 14$) | **+1** |
-| **New Denniston** | **17** | **$C_{26}$** | Denniston $r=8, s=1$ | **<!-- const:new_R17_C26_r8_N -->393<!-- /const -->** | **$R_{17}(C_{26}) \ge$ <!-- const:new_R17_C26_r8_lb -->394<!-- /const -->** | 387 | 274 | **+7 / +120** |
-| **New Denniston** | **33** | **$C_{18}$** | Denniston $r=16, s=0$ | **<!-- const:new_R33_C18_r16_N -->529<!-- /const -->** | **$R_{33}(C_{18}) \ge$ <!-- const:new_R33_C18_r16_lb -->530<!-- /const -->** | 515 | N/A ($q > 16$) | **+15** |
+The table below lists concrete instances verified by both `verify.py` and `verify_independent.cpp`, showing the **additive gain** over the EPAD linear bound $2(k-1)(m-1)+3$ and uniform affine-plane bound, alongside the literature comparison (exact values, `[SunYJLS]` $k^2+2m-k$ where $2m \ge k+1$, and incidence-geometry caveats for small cycles $C_6, C_{10}$ with many colours):
+
+| Case | $k = q+1$ | Cycle $C_{2m}$ | Family | $N$ | Affine-Plane Bound | Linear $+3$ | Uniform Affine | Additive Gain (vs Linear / Uniform) | Literature Comparison |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---|
+| Baseline ($r=0$) | 5 | $C_6$ | Empty ($r=0$) | 21 | $R_5(C_6) \ge 22$ | 19 | 22 | baseline | **Exact $R_5(C_6) = 26$** (`[SunYJLS]`, `[SunYW]`) beats affine baseline |
+| Baseline ($r=2$) | 5 | $C_8$ | Denniston $r=2$ | 27 | $R_5(C_8) \ge 28$ | 27 | 22 | +1 (jartox11 remark) | `[SunYJLS]` $k^2+2m-k = 28$ (matches) |
+| Denniston | **9** | **$C_6$** | Denniston $r=4, s=0$ | **<!-- const:new_R9_C6_r4_N -->37<!-- /const -->** | **$R_9(C_6) \ge$ <!-- const:new_R9_C6_r4_lb -->38<!-- /const -->** | 35 | N/A ($q > 4$) | **+3** | Small cycle ($C_6$); compare against GQ / Wenger / Li–Lih $\Theta(k^{3/2})$ |
+| Complement | **9** | **$C_8$** | Comp $r=6, s=0$ | **<!-- const:new_R9_C8_r6_N -->51<!-- /const -->** | **$R_9(C_8) \ge$ <!-- const:new_R9_C8_r6_lb -->52<!-- /const -->** | 51 | N/A ($q > 6$) | **+1** | $2m < k+1$; additive gain over linear $+3$ |
+| Denniston | **9** | **$C_{14}$** | Denniston $r=4, s=1$ | **<!-- const:new_R9_C14_r4_N -->101<!-- /const -->** | **$R_9(C_{14}) \ge$ <!-- const:new_R9_C14_r4_lb -->102<!-- /const -->** | 99 | 74 | **+3 / +28** | Large cycle ($2m \ge k+1$); exceeds `[SunYJLS]` $k^2+2m-k = 86$ |
+| Complement | **9** | **$C_{16}$** | Comp $r=6, s=1$ | **<!-- const:new_R9_C16_r6_N -->115<!-- /const -->** | **$R_9(C_{16}) \ge$ <!-- const:new_R9_C16_r6_lb -->116<!-- /const -->** | 115 | 74 | **+1 / +42** | Large cycle ($2m \ge k+1$); exceeds `[SunYJLS]` $k^2+2m-k = 88$ |
+| Denniston | **17** | **$C_6$** | Denniston $r=4, s=0$ | **<!-- const:new_R17_C6_r4_N -->69<!-- /const -->** | **$R_{17}(C_6) \ge$ <!-- const:new_R17_C6_r4_lb -->70<!-- /const -->** | 67 | N/A ($q > 4$) | **+3** | Small cycle ($C_6$); compare against GQ / Wenger / Li–Lih $\Theta(k^{3/2})$ ($17^{3/2} \approx 70.1$) |
+| Denniston | **17** | **$C_{10}$** | Denniston $r=8, s=0$ | **<!-- const:new_R17_C10_r8_N -->137<!-- /const -->** | **$R_{17}(C_{10}) \ge$ <!-- const:new_R17_C10_r8_lb -->138<!-- /const -->** | 131 | N/A ($q > 8$) | **+7** | Small cycle ($C_{10}$); compare against GH / LUW / Li–Lih $\Theta(k^{5/4})$ |
+| Complement | **17** | **$C_{16}$** | Comp $r=14, s=0$ | **<!-- const:new_R17_C16_r14_N -->227<!-- /const -->** | **$R_{17}(C_{16}) \ge$ <!-- const:new_R17_C16_r14_lb -->228<!-- /const -->** | 227 | N/A ($q > 14$) | **+1** | $2m < k+1$; additive gain over linear $+3$ |
+| Denniston | **17** | **$C_{26}$** | Denniston $r=8, s=1$ | **<!-- const:new_R17_C26_r8_N -->393<!-- /const -->** | **$R_{17}(C_{26}) \ge$ <!-- const:new_R17_C26_r8_lb -->394<!-- /const -->** | 387 | 274 | **+7 / +120** | Large cycle ($2m \ge k+1$); exceeds `[SunYJLS]` $k^2+2m-k = 298$ |
+| Denniston | **33** | **$C_{18}$** | Denniston $r=16, s=0$ | **<!-- const:new_R33_C18_r16_N -->529<!-- /const -->** | **$R_{33}(C_{18}) \ge$ <!-- const:new_R33_C18_r16_lb -->530<!-- /const -->** | 515 | N/A ($q > 16$) | **+15** | $2m < k+1$; additive gain over linear $+3$ |
 
 ## Reproduction and Dual Independent Verification
 
